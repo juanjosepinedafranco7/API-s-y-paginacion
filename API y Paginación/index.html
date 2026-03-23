@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+//se inicia dando click derecho en el index, y seleccionando live server para que aparezca el trabajo de la API y paginación
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Explorer — Paginación Dinámica</title>
+    <meta name="description" content="Aplicación que consume la API DummyJSON con paginación dinámica y selector de elementos por página." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <h1>API Explorer</h1>
+        </div>
+        <p class="header-subtitle">Explorador de productos con paginación dinámica</p>
+      </div>
+    </header>
+
+    <main class="app-main">
+
+      <section class="controls-bar" aria-label="Controles de paginación">
+        <div class="controls-left">
+          <label for="items-per-page" class="control-label">Elementos por página:</label>
+          <select id="items-per-page" class="select-styled" aria-label="Seleccionar cantidad de elementos por página">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="30">30</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+        <div class="page-info" id="page-info" aria-live="polite">
+          Página <span id="current-page">—</span> de <span id="total-pages">—</span>
+          <span class="total-items" id="total-items-label"></span>
+        </div>
+      </section>
+
+      <div id="loading-overlay" class="loading-overlay" aria-live="assertive" aria-busy="true" hidden>
+        <div class="spinner"></div>
+        <p class="loading-text">Cargando datos…</p>
+      </div>
+
+      <div id="error-message" class="error-message" role="alert" hidden>
+        <span class="error-icon">⚠️</span>
+        <div>
+          <strong>Error al cargar los datos</strong>
+          <p id="error-detail">No se pudo conectar con la API. Intenta nuevamente.</p>
+        </div>
+        <button id="retry-btn" class="btn-retry">Reintentar</button>
+      </div>
+
+      <section id="products-grid" class="products-grid" aria-label="Listado de productos">
+      </section>
+
+      <nav class="pagination-nav" aria-label="Navegación de páginas">
+        <div class="jump-controls">
+          <span class="jump-label">Saltar:</span>
+          <button class="btn-jump" id="btn-jump-minus5" data-jump="-5" title="Retroceder 5 páginas">−5</button>
+          <button class="btn-jump" id="btn-jump-minus2" data-jump="-2" title="Retroceder 2 páginas">−2</button>
+          <button class="btn-jump" id="btn-jump-plus2"  data-jump="2"  title="Avanzar 2 páginas">+2</button>
+          <button class="btn-jump" id="btn-jump-plus5"  data-jump="5"  title="Avanzar 5 páginas">+5</button>
+        </div>
+
+        <div class="main-nav">
+          <button class="btn-nav" id="btn-first"    aria-label="Primera página"   title="Primera página">«</button>
+          <button class="btn-nav" id="btn-prev"     aria-label="Página anterior"  title="Página anterior">‹</button>
+
+          <div class="page-pills" id="page-pills" aria-label="Páginas disponibles">
+            <!-- Pills rendered dynamically -->
+          </div>
+
+          <button class="btn-nav" id="btn-next"     aria-label="Página siguiente" title="Página siguiente">›</button>
+          <button class="btn-nav" id="btn-last"     aria-label="Última página"    title="Última página">»</button>
+        </div>
+      </nav>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Datos provistos por <a href="https://dummyjson.com/products" target="_blank" rel="noopener">DummyJSON API</a></p>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
